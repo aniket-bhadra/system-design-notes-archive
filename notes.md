@@ -67,3 +67,53 @@ perform the critical task in the most optimal way synchronously,
 and on consumer--->setup rate limiter, concurrency control.  
 This way we can build a scalable system.
 
+
+```markdown
+# System Design for a Messaging App like WhatsApp
+
+## Client-Server Connection
+
+Initially, we have a simple setup where clients (Client-1, Client-2, Client-3) are connected to a single server.
+
+## Scaling with Increased Client Load
+
+As the number of clients increases, we need to scale our system to handle the additional load.
+
+### Vertical Scaling
+⭕⭕
+- **Vertical Scaling**: This involves increasing the server's resources, such as RAM and memory. However, vertical scaling alone is not sufficient for a scalable system.
+
+### Horizontal Scaling and Redis Pub/Sub Architecture
+⭕⭕
+- **Horizontal Scaling**: We increase the number of servers to distribute the load. However, due to the involvement of sockets, direct horizontal scaling is not feasible.
+- **Redis Solution**: To address this, we use Redis and its pub/sub architecture to manage communication between different servers.
+
+### Implementing a Queue System
+
+Even with horizontal scaling and Redis, the system is not fully scalable due to the time it takes to scale. Therefore, we implement a queue system.
+
+## Messaging Tasks
+⭕⭕
+The tasks involved in messaging are:
+1. **A sends a message to the server**: This is a critical task because if the server does not receive the message, it will be lost.
+2. **A's server confirms receipt of the message**: The server acknowledges receipt, which is crucial for ensuring the message is not lost.
+3. **Server queues the message for delivery to B**: The server does not send the message to B immediately but queues it for later delivery.
+4. **B's server pulls the message from the queue**: When B's server is ready, it retrieves the message from the queue.
+5. **B receives the message**: The final step in the communication process where B gets the message.
+
+## Example Scenario
+
+- **Message from A to D**: A sends a message `{msg: "hey", to: "D"}` to the server, where "D" is connected to a different server.
+- **Server Response**: Upon receiving the message, A's server acknowledges A with an "ok" and queues the message.
+- **Message Delivery**: "D"'s server pulls the message from the queue when it's free and delivers it to "D".
+- **Delivery Confirmation**: Once the message is delivered to "D", we can confirm to "A" that the message has been delivered.
+
+This approach ensures that messages are delivered under all conditions, including during high traffic periods.
+
+## Redis Pub/Sub and Queue System
+
+The Redis pub/sub architecture is integral to this system, especially for horizontal scaling. It allows for efficient message distribution across multiple servers.
+
+## Image Reference
+⭕⭕
+![System Architecture](image.png)
