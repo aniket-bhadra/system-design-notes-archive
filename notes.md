@@ -117,3 +117,19 @@ The Redis pub/sub architecture is integral to this system, especially for horizo
 ## Image Reference
 ⭕⭕
 ![System Architecture](image.png)
+
+
+### message queue
+
+A message queue is a system that allows computer programs to send and store messages to be processed later.  
+It acts as a buffer, ensuring that messages are handled in an orderly fashion, even when systems are busy or working at different speeds.  
+This helps maintain smooth operations by preventing programs from clashing or waiting for each other.
+this way it helps asynchronous communication.
+
+
+producer--which pushes msg into queue
+worker--which process our msg
+
+### what is deadletter queue?
+A dead letter queue is a special queue that stores messages that couldn't be processed by the main application. Think of it as a holding area for letters that couldn't be delivered because the address was wrong. In computer terms, if a message fails to process multiple times or exceeds a certain age, it's moved to the dead letter queue. This helps keep the main message queue clean and efficient, and allows developers to investigate and handle the failed messages separately.
+
